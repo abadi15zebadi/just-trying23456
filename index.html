@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Academy | The Future of Learning</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #000000;
+            --fg: #ffffff;
+            --accent: #ffffff;
+            --gray: #1a1a1a;
+            --transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; } /* Özel imleç için standart imleci gizledik */
+        
+        body { 
+            background-color: var(--bg); 
+            color: var(--fg); 
+            font-family: 'Space Grotesk', 'Noto Sans Arabic', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Özel Mouse İmleci (Interaktiflik için) */
+        #cursor {
+            width: 20px; height: 20px;
+            background: #fff; border-radius: 50%;
+            position: fixed; pointer-events: none;
+            z-index: 9999; mix-blend-mode: difference;
+            transition: transform 0.15s ease-out;
+        }
+
+        /* Header */
+        header {
+            position: fixed; top: 0; width: 100%;
+            padding: 30px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 100; mix-blend-mode: difference;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 700; letter-spacing: -1px; text-transform: uppercase; }
+        
+        .nav-right { display: flex; gap: 20px; align-items: center; }
+        .lang-switch {
+            background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.3);
+            padding: 8px 15px; border-radius: 50px; cursor: pointer; font-size: 0.8rem;
+            transition: var(--transition);
+        }
+        .lang-switch:hover { background: #fff; color: #000; }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 0 10%;
+        }
+
+        .hero-title {
+            font-size: clamp(4rem, 15vw, 10rem);
+            font-weight: 700; line-height: 0.9;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .hero-title span { display: block; transform: translateY(100%); transition: var(--transition); }
+        .visible .hero-title span { transform: translateY(0); }
+
+        /* Video Section - Cinematic */
+        #video-section { padding: 10vh 5%; }
+        .v-wrap {
+            width: 100%; max-width: 1400px; margin: 0 auto;
+            border-radius: 40px; overflow: hidden;
+            transform: scale(0.9); transition: var(--transition);
+        }
+        .visible .v-wrap { transform: scale(1); }
+        video { width: 100%; display: block; }
+
+        /* About Section - Split Layout */
+        #about {
+            min-height: 80vh; display: grid; grid-template-columns: 1fr 1fr;
+            padding: 10vh 10%; gap: 100px; align-items: center;
+        }
+        .about-image {
+            height: 500px; background: var(--gray);
+            border-radius: 20px; display: flex; align-items: center; justify-content: center;
+            font-style: italic; opacity: 0.3;
+        }
+        .about-content h2 { font-size: 4rem; margin-bottom: 30px; }
+
+        /* Form Section - Ultra Modern */
+        #join { padding: 15vh 10%; background: #fff; color: #000; border-radius: 60px 60px 0 0; }
+        .join-title { font-size: 5rem; text-align: center; margin-bottom: 50px; }
+
+        .form-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+            max-width: 1000px; margin: 0 auto;
+        }
+
+        .input-group { position: relative; }
+        .input-group input {
+            width: 100%; padding: 20px 0; background: transparent;
+            border: none; border-bottom: 2px solid #ddd;
+            font-size: 1.2rem; outline: none; transition: 0.3s;
+        }
+        .input-group input:focus { border-bottom-color: #000; }
+
+        .submit-btn {
+            grid-column: span 2; padding: 30px; background: #000; color: #fff;
+            border: none; border-radius: 15px; font-size: 1.5rem; font-weight: 700;
+            margin-top: 40px; transition: var(--transition);
+        }
+        .submit-btn:hover { transform: scale(0.98); background: #333; }
+
+        /* Arabic / RTL Fixes */
+        [dir="rtl"] .form-grid { text-align: right; }
+        [dir="rtl"] #about { grid-template-columns: 1fr 1fr; }
+
+        @media (max-width: 1024px) {
+            #about, .form-grid { grid-template-columns: 1fr; }
+            .submit-btn { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body class="visible">
+
+    <div id="cursor"></div>
+
+    <header>
+        <div class="logo">Elite Academy</div>
+        <div class="nav-right">
+            <button class="lang-switch" onclick="toggleLang('en')">EN</button>
+            <button class="lang-switch" onclick="toggleLang('ar')">AR</button>
+        </div>
+    </header>
+
+    <section id="hero">
+        <h1 class="hero-title">
+            <span data-en="EXCEPTIONAL" data-ar="تميز بلا حدود">EXCEPTIONAL</span>
+        </h1>
+        <p style="font-size: 1.5rem; letter-spacing: 5px;" data-en="THE NEW STANDARD" data-ar="المعيار الجديد">THE NEW STANDARD</p>
+    </section>
+
+    <section id="video-section">
+        <div class="v-wrap">
+            <video playsinline autoplay muted loop>
+                <source src="video.mp4" type="video/mp4">
+            </video>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="about-content">
+            <h2 data-en="Crafting Experts" data-ar="نصنع الخبراء">Crafting Experts</h2>
+            <p data-en="We believe in the power of professional education. Our courses are designed for those who demand more than just basics." 
+               data-ar="نؤمن بقوة التعليم الاحترافي. دوراتنا مصممة لأولئك الذين يطلبون أكثر من مجرد الأساسيات.">
+               We believe in the power of professional education. Our courses are designed for those who demand more than just basics.
+            </p>
+        </div>
+        <div class="about-image">
+            [ Premium Visual ]
+        </div>
+    </section>
+
+    <section id="join">
+        <h2 class="join-title" data-en="Apply Now" data-ar="سجل ويانة">Apply Now</h2>
+        <div class="form-grid">
+            <div class="input-group">
+                <input type="text" id="name" placeholder="Name / الاسم">
+            </div>
+            <div class="input-group">
+                <input type="email" id="email" placeholder="Email / البريد">
+            </div>
+            <div class="input-group" style="grid-column: span 2;">
+                <input type="tel" id="phone" placeholder="Phone / الهاتف">
+            </div>
+            <button class="submit-btn" onclick="sendToWA()" data-en="JOIN THE ELITE" data-ar="انضم إلى النخبة">JOIN THE ELITE</button>
+        </div>
+    </section>
+
+    <footer style="padding: 50px 10%; background: #000; text-align: center; font-size: 0.8rem; letter-spacing: 2px;">
+        © 2026 ELITE ACADEMY. ALL RIGHTS RESERVED.
+    </footer>
+
+    <script>
+        // Custom Cursor Movement
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Scroll reveal logic
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section').forEach(s => observer.observe(s));
+
+        // Language Switcher (Iraqi Arabic flavored)
+        function toggleLang(lang) {
+            const html = document.documentElement;
+            const elements = document.querySelectorAll('[data-en]');
+            
+            if (lang === 'ar') {
+                html.setAttribute('dir', 'rtl');
+                elements.forEach(el => el.textContent = el.getAttribute('data-ar'));
+            } else {
+                html.setAttribute('dir', 'ltr');
+                elements.forEach(el => el.textContent = el.getAttribute('data-en'));
+            }
+        }
+
+        // WhatsApp Integration
+        function sendToWA() {
+            const n = document.getElementById('name').value;
+            const e = document.getElementById('email').value;
+            const p = document.getElementById('phone').value;
+            
+            // BURAYA NUMARANI YAZ (964 ile başla)
+            const myNum = "964XXXXXXXXX"; 
+            const msg = `Elite Academy Kayıt Talebi%0Aİsim: ${n}%0AEmail: ${e}%0ATelefon: ${p}`;
+
+            if(n && e && p) {
+                window.open(`https://wa.me/${myNum}?text=${msg}`, '_blank');
+            } else {
+                alert("Lütfen tüm alanları doldur! / يرجى ملء كل الحقول");
+            }
+        }
+    </script>
+</body>
+</html>
